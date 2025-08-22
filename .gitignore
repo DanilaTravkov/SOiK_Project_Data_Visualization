@@ -1,2 +1,14 @@
+# Django #
+*.log
+*.pot
+*.pyc
 db.sqlite3
+__pycache__
+media
+
+# Environments #
 .env
+.venv
+
+# Pyright #
+pyrightconfig.json
