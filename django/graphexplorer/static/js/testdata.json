@@ -1,0 +1,12 @@
+[
+    {
+        "name": "Pi Diddy",
+        "bio": "he's been a rapper since he was a lil' bb",
+        "albums": [
+            {
+                "name": "Album numba 1",
+                "genre": "Musique conquerete"
+            }
+        ]
+    }
+]
