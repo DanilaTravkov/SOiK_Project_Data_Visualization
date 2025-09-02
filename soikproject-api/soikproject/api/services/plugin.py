@@ -1,6 +1,6 @@
 from abc import abstractmethod, ABC
 from typing import List
-from model.node import Node
+from soikproject.api.model.node import Node
 
 class Plugin(ABC):
     @abstractmethod
