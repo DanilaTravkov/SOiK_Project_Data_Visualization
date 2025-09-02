@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graph directed="true" xmlns="urn:example:supply-graph">
+  <nodes>
+    <node id="0" type="warehouse" name="Склад" address="Warehouse Street 1"/>
+    <node id="1" type="store" name="Магазин 01" address="Store Street 1"/>
+    <node id="2" type="store" name="Магазин 02" address="Store Street 2"/>
+    <node id="3" type="store" name="Магазин 03" address="Store Street 3"/>
+    <node id="4" type="store" name="Магазин 04" address="Store Street 4"/>
+    <node id="5" type="store" name="Магазин 05" address="Store Street 5"/>
+    <node id="6" type="store" name="Магазин 06" address="Store Street 6"/>
+    <node id="7" type="store" name="Магазин 07" address="Store Street 7"/>
+    <node id="8" type="store" name="Магазин 08" address="Store Street 8"/>
+    <node id="9" type="store" name="Магазин 09" address="Store Street 9"/>
+    <node id="10" type="store" name="Магазин 10" address="Store Street 10"/>
+    <node id="11" type="store" name="Магазин 11" address="Store Street 11"/>
+    <node id="12" type="store" name="Магазин 12" address="Store Street 12"/>
+    <node id="13" type="store" name="Магазин 13" address="Store Street 13"/>
+    <node id="14" type="store" name="Магазин 14" address="Store Street 14"/>
+    <node id="15" type="store" name="Магазин 15" address="Store Street 15"/>
+    <node id="16" type="store" name="Магазин 16" address="Store Street 16"/>
+    <node id="17" type="store" name="Магазин 17" address="Store Street 17"/>
+    <node id="18" type="store" name="Магазин 18" address="Store Street 18"/>
+    <node id="19" type="store" name="Магазин 19" address="Store Street 19"/>
+  </nodes>
+  <edges>
+    <edge from="0" to="1" distance_km="5" travel_time_min="10"/>
+    <edge from="0" to="2" distance_km="7" travel_time_min="12"/>
+    <edge from="0" to="3" distance_km="6" travel_time_min="11"/>
+    <edge from="0" to="4" distance_km="8" travel_time_min="13"/>
+    <edge from="0" to="5" distance_km="9" travel_time_min="15"/>
+    <edge from="0" to="6" distance_km="10" travel_time_min="16"/>
+    <edge from="0" to="7" distance_km="11" travel_time_min="18"/>
+    <edge from="0" to="8" distance_km="12" travel_time_min="19"/>
+    <edge from="0" to="9" distance_km="13" travel_time_min="20"/>
+    <edge from="0" to="10" distance_km="14" travel_time_min="21"/>
+    <edge from="0" to="11" distance_km="15" travel_time_min="22"/>
+    <edge from="0" to="12" distance_km="16" travel_time_min="24"/>
+
+    <edge from="1" to="5" distance_km="4" travel_time_min="8"/>
+    <edge from="1" to="8" distance_km="6" travel_time_min="10"/>
+    <edge from="2" to="5" distance_km="3" travel_time_min="6"/>
+    <edge from="2" to="9" distance_km="7" travel_time_min="12"/>
+    <edge from="3" to="7" distance_km="5" travel_time_min="9"/>
+    <edge from="3" to="10" distance_km="6" travel_time_min="11"/>
+    <edge from="4" to="6" distance_km="8" travel_time_min="14"/>
+    <edge from="4" to="11" distance_km="9" travel_time_min="15"/>
+    <edge from="5" to="12" distance_km="3" travel_time_min="7"/>
+    <edge from="5" to="13" distance_km="4" travel_time_min="8"/>
+    <edge from="6" to="14" distance_km="5" travel_time_min="10"/>
+    <edge from="6" to="15" distance_km="6" travel_time_min="12"/>
+    <edge from="7" to="16" distance_km="4" travel_time_min="9"/>
+    <edge from="7" to="2" distance_km="7" travel_time_min="13"/>
+    <edge from="8" to="17" distance_km="5" travel_time_min="10"/>
+    <edge from="9" to="18" distance_km="6" travel_time_min="12"/>
+    <edge from="10" to="19" distance_km="8" travel_time_min="15"/>
+    <edge from="11" to="3" distance_km="7" travel_time_min="13"/>
+    <edge from="12" to="4" distance_km="6" travel_time_min="11"/>
+    <edge from="13" to="9" distance_km="5" travel_time_min="10"/>
+    <edge from="14" to="1" distance_km="9" travel_time_min="16"/>
+    <edge from="15" to="5" distance_km="4" travel_time_min="8"/>
+    <edge from="16" to="10" distance_km="6" travel_time_min="12"/>
+    <edge from="17" to="12" distance_km="5" travel_time_min="10"/>
+    <edge from="18" to="13" distance_km="7" travel_time_min="13"/>
+    <edge from="19" to="7" distance_km="6" travel_time_min="12"/>
+  </edges>
+</graph>
