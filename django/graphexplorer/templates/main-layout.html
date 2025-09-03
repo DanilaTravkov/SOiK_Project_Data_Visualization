@@ -1,0 +1,27 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Graph Visualizer</title>
+        <link
+            rel="stylesheet"
+            href="{% static 'css/main-layout-styles.css' %}"
+        />
+    </head>
+    <body>
+        <div id="toolbar"></div>
+        <div class="container">
+            <div class="sidebar">
+                <div id="tree-view">Tree View</div>
+                <div id="bird-view">
+                    <svg id="minimap"></svg>
+                </div>
+            </div>
+            <div id="main-view" data-graph="{{graph_json}}">
+                <svg id="graph"></svg>
+            </div>
+        </div>
+        <script type="module" src="{% static 'js/main-view.js' %}"></script>
+    </body>
+</html>
