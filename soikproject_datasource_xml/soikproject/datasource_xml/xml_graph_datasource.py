@@ -44,8 +44,8 @@ class XmlGraphDataSource(DataSourcePlugin):
         # reading edges
         edge_id = 0
         for edge_elem in root.find("ns:edges", ns).findall("ns:edge", ns):
-            source_id = int(edge_elem.attrib["from"])
-            target_id = int(edge_elem.attrib["to"])
+            source_id = int(edge_elem.attrib["source"])
+            target_id = int(edge_elem.attrib["target"])
             distance_km = int(edge_elem.attrib.get("distance_km", 0))
             travel_time_min = int(edge_elem.attrib.get("travel_time_min", 0))
 

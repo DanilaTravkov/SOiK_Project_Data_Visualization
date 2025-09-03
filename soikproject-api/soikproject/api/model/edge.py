@@ -6,17 +6,6 @@ class Edge:
         self.__source = source
         self.__target = target
         self.__distance_km = distance_km
-    def __init__(self,
-                id: str,
-                source: Node,
-                target: Node,
-                distance_km: int,
-                travel_time_min: int
-            ):
-        self.__id = id,
-        self.__source = source,
-        self.__target = target,
-        self.__distance_km = distance_km,
         self.__travel_time_min = travel_time_min
 
     @property
