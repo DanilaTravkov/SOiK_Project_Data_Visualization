@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    { "id": "store1", "type": "Store", "name": "Store A", "address": "Main St 1" },
+    { "id": "store2", "type": "Store", "name": "Store B", "address": "Main St 2" },
+    { "id": "store3", "type": "Store", "name": "Store C", "address": "Main St 3" }
+  ],
+  "edges": [
+    { "id": "route1", "source": "store1", "target": "store2", "distance_km": 10, "travel_time_min": 15 },
+    { "id": "route2", "source": "store2", "target": "store3", "distance_km": 8, "travel_time_min": 12 },
+    { "id": "route3", "source": "store3", "target": "store1", "distance_km": 20, "travel_time_min": 25 }
+  ]
+}

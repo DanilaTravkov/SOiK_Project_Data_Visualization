@@ -1,11 +1,8 @@
-from typing import List
-
-
 class Node:
 
     def __init__(
         self,
-        id: int,
+        id: str,
         type: str,
         name: str,
         address: str
@@ -20,11 +17,11 @@ class Node:
         return self.__id
 
     @id.setter
-    def id(self, value: int):
-        if isinstance(value, int):
+    def id(self, value: str):
+        if isinstance(value, str):
             self.__id = id
         else:
-            raise TypeError('Id must be type of int')
+            raise TypeError('id must be type of str')
         
     @property
     def name(self):

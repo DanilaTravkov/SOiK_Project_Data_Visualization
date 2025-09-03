@@ -1,11 +1,22 @@
 from .node import Node
 
 class Edge:
-    def __init__(self, id: int, source: Node, target: Node, distance_km: int, travel_time_min: int):
+    def __init__(self, id: str, source: Node, target: Node, distance_km: int, travel_time_min: int):
         self.__id = id
         self.__source = source
         self.__target = target
         self.__distance_km = distance_km
+    def __init__(self,
+                id: str,
+                source: Node,
+                target: Node,
+                distance_km: int,
+                travel_time_min: int
+            ):
+        self.__id = id,
+        self.__source = source,
+        self.__target = target,
+        self.__distance_km = distance_km,
         self.__travel_time_min = travel_time_min
 
     @property
@@ -14,11 +25,11 @@ class Edge:
 
     @id.setter
     def id(self, value):
-        if isinstance(value, int):
+        if isinstance(value, str):
             self.__id = value
         else:
-            raise TypeError("id should be of type int")
-
+            raise TypeError("id should be of type str")
+        
     @property
     def source(self):
         return self.__source
