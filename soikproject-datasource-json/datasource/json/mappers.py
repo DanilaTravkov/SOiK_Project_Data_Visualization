@@ -7,11 +7,11 @@ def convert_json_to_entity(json_data):
         node = Node(
             id=node_dict['id'],
             type=node_dict['type'],
-            name=node_dict['name']
+            name=node_dict['name'],
             address=node_dict['address']
         )
         node_map[node_dict['id']] = node
-    
+
     edges = []
     for edge_dict in json_data['edges']:
         edge = Edge(
@@ -22,5 +22,5 @@ def convert_json_to_entity(json_data):
             travel_time_min=edge_dict['travel_time_min']
         )
         edges.append(edge)
-    
+
     return list(node_map.values()), edges

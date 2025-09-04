@@ -1,8 +1,20 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 
+// Prevent page scrolling when interacting with the graph
+document.addEventListener(
+    "wheel",
+    (event) => {
+        if (event.target.closest("#graph")) {
+            event.preventDefault();
+        }
+    },
+    { passive: false },
+);
+
 document.addEventListener("DOMContentLoaded", () => {
     const mainViewEl = document.getElementById("main-view");
     if (!mainViewEl) throw new Error("No #main-view element found");
+    // Parse the graph data from JSON
     const graphData = JSON.parse(mainViewEl.dataset.graph);
 
     // Get container dimensions
@@ -16,7 +28,9 @@ document.addEventListener("DOMContentLoaded", () => {
         .attr("width", containerWidth)
         .attr("height", containerHeight)
         .style("border", "1px solid #ccc")
-        .style("background-color", "#f9f9f9");
+        .style("background-color", "#f9f9f9")
+        .style("display", "block") // Ensure display is block
+        .style("overflow", "hidden"); // Prevent any overflow
 
     const width = containerWidth;
     const height = containerHeight;
@@ -45,8 +59,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 .id((d) => d.id)
                 .distance(150),
         )
-        .force("charge", d3.forceManyBody().strength(-300))
-        .force("center", d3.forceCenter(width / 2, height / 2));
+        .force("charge", d3.forceManyBody().strength(-400).distanceMax(800))
+        .force("center", d3.forceCenter(width / 2, height / 2))
+        .force("x", d3.forceX(width / 2).strength(0.05))
+        .force("y", d3.forceY(height / 2).strength(0.05))
+        .force("collision", d3.forceCollide().radius(40));
 
     // Handle window resize
     window.addEventListener("resize", () => {
@@ -60,10 +77,10 @@ document.addEventListener("DOMContentLoaded", () => {
         simulation.force("center", d3.forceCenter(newWidth / 2, newHeight / 2));
         simulation.alpha(0.3).restart();
 
-        // Update zoom behavior
+        // Update zoom behavior with extended bounds
         zoom.translateExtent([
-            [0, 0],
-            [newWidth, newHeight],
+            [-newWidth * 5, -newHeight * 5],
+            [newWidth * 6, newHeight * 6],
         ]);
 
         // Reinitialize minimap with new dimensions
@@ -109,13 +126,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     nodeGroups
         .append("text")
-        .text((d) => d.label)
+        .text((d) => d.name || d.label || d.id)
         .attr("x", 15)
         .attr("y", 4)
         .style("font-family", "sans-serif")
         .style("font-size", "12px")
         .attr("fill", "#000")
         .style("pointer-events", "none");
+
+    // Add tooltips for additional node information
+    nodeGroups.append("title").text((d) => {
+        let tooltip = `ID: ${d.id}`;
+        if (d.name) tooltip += `\nName: ${d.name}`;
+        if (d.type) tooltip += `\nType: ${d.type}`;
+        if (d.address) tooltip += `\nAddress: ${d.address}`;
+        return tooltip;
+    });
 
     const nodesById = {};
     graphData.nodes.forEach((n) => (nodesById[n.id] = n));
@@ -152,6 +178,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!event.active) simulation.alphaTarget(0.3).restart();
         d.fx = d.x;
         d.fy = d.y;
+        // Fix other nodes temporarily to prevent chaotic movement
+        simulation.alpha(0.1);
     }
     function dragged(event, d) {
         d.fx = event.x;
@@ -159,25 +187,59 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     function dragended(event, d) {
         if (!event.active) simulation.alphaTarget(0);
-        d.fx = null;
-        d.fy = null;
+        // Keep the node fixed at its final position
+        // This prevents the graph from completely reorganizing after drag
+        // Comment out these lines if you prefer nodes to be dynamic after dragging
+        // d.fx = null;
+        // d.fy = null;
+
+        // Optional: If you want nodes to stay where they are dropped but still
+        // allow future dragging, keep these lines uncommented:
+        d.fx = d.x;
+        d.fy = d.y;
     }
 
     const zoom = d3
         .zoom()
         .scaleExtent([0.1, 5])
+        .translateExtent([
+            [-10000, -10000],
+            [10000, 10000],
+        ])
         .on("zoom", (event) => {
             currentTransform = event.transform;
             g.attr("transform", currentTransform);
             if (minimapReady) updateMinimap();
+
+            // Prevent default behaviors that might cause page scrolling
+            event.sourceEvent?.preventDefault();
+            event.sourceEvent?.stopPropagation();
         });
 
     svg.call(zoom);
 
+    // Prevent mouse wheel events from propagating to the page
+    svg.on("wheel", (event) => {
+        event.preventDefault();
+    });
+
     // Set initial zoom to be more reasonable for minimap viewport
     const initialScale = 0.7;
-    const initialTransform = d3.zoomIdentity.scale(initialScale);
+    const initialTransform = d3.zoomIdentity
+        .translate(width * 0.1, height * 0.1) // Offset slightly from center
+        .scale(initialScale);
     svg.call(zoom.transform, initialTransform);
+
+    // Add a reset zoom button to the toolbar
+    d3.select("#toolbar")
+        .append("button")
+        .attr("id", "reset-zoom")
+        .text("Reset View")
+        .on("click", () => {
+            svg.transition()
+                .duration(750)
+                .call(zoom.transform, initialTransform);
+        });
 
     // ----------------------------
     // TREE VIEW implementation
@@ -231,12 +293,20 @@ document.addEventListener("DOMContentLoaded", () => {
         const treeContainer = d3.select("#tree-view");
         treeContainer.selectAll("*").remove(); // Clear existing content
 
+        // Set tree container styles to ensure proper scrolling
+        treeContainer
+            .style("overflow-y", "auto")
+            .style("height", "50vh") // Fixed height to ensure bird view is visible
+            .style("display", "flex")
+            .style("flex-direction", "column");
+
         // Add title
         treeContainer
             .append("div")
             .style("font-weight", "bold")
             .style("margin-bottom", "10px")
             .style("color", "#333")
+            .style("flex-shrink", "0") // Prevent title from shrinking
             .text("Graph Structure");
 
         const { rootNodes, nodeMap } = buildTreeStructure(
@@ -248,7 +318,9 @@ document.addEventListener("DOMContentLoaded", () => {
             .append("div")
             .attr("class", "tree-list")
             .style("font-family", "monospace")
-            .style("font-size", "12px");
+            .style("font-size", "12px")
+            .style("overflow-y", "visible")
+            .style("flex", "1 1 auto"); // Allow this element to grow and shrink
 
         function renderNode(node, container, depth = 0, visited = new Set()) {
             if (visited.has(node.id)) {
@@ -390,7 +462,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 .attr("class", "node-label")
                 .style("color", "#0066cc")
                 .style("pointer-events", "none")
-                .text(node.label || node.id);
+                .text(node.name || node.label || node.id);
+
+            // Add type indicator if available
+            if (node.type) {
+                nodeContent
+                    .append("span")
+                    .style("margin-left", "8px")
+                    .style("color", "#888")
+                    .style("font-size", "9px")
+                    .style("background", "#f0f0f0")
+                    .style("padding", "1px 4px")
+                    .style("border-radius", "3px")
+                    .text(`[${node.type}]`);
+            }
 
             nodeContent
                 .append("span")
@@ -405,7 +490,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     .append("div")
                     .attr("class", "tree-children");
 
-                node.children.forEach((child) => {
+                // Sort children for better organization (optional)
+                const sortedChildren = [...node.children].sort((a, b) => {
+                    return (a.name || a.label || a.id).localeCompare(
+                        b.name || b.label || b.id,
+                    );
+                });
+
+                sortedChildren.forEach((child) => {
                     renderNode(
                         child,
                         childrenContainer,
@@ -417,7 +509,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Render root nodes
-        rootNodes.forEach((rootNode) => {
+        // Sort root nodes for consistency
+        const sortedRoots = [...rootNodes].sort((a, b) => {
+            return (a.name || a.label || a.id).localeCompare(
+                b.name || b.label || b.id,
+            );
+        });
+
+        sortedRoots.forEach((rootNode) => {
             renderNode(rootNode, treeList, 0);
         });
 
@@ -445,10 +544,34 @@ document.addEventListener("DOMContentLoaded", () => {
                 .style("font-size", "11px")
                 .text("Disconnected nodes:");
 
-            orphanedNodes.forEach((node) => {
+            // Sort orphaned nodes for better readability
+            const sortedOrphans = [...orphanedNodes].sort((a, b) => {
+                return (a.name || a.label || a.id).localeCompare(
+                    b.name || b.label || b.id,
+                );
+            });
+
+            sortedOrphans.forEach((node) => {
                 renderNode(node, treeList, 0);
             });
         }
+
+        // Force browser to recognize the need for scrollbars
+        setTimeout(() => {
+            treeContainer.node().scrollTop = 0;
+
+            // Ensure tree view doesn't overflow and push bird view out of sight
+            const sidebarHeight =
+                document.querySelector(".sidebar").offsetHeight;
+            const birdViewHeight =
+                document.getElementById("bird-view").offsetHeight;
+            const maxTreeHeight = sidebarHeight - birdViewHeight - 20; // 20px buffer
+
+            // Update height if needed
+            if (treeContainer.node().offsetHeight > maxTreeHeight) {
+                treeContainer.style("max-height", maxTreeHeight + "px");
+            }
+        }, 0);
     }
 
     // Initialize tree view
@@ -465,7 +588,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .style("background", "#fff");
 
     const minimapWidth = 220;
-    const minimapHeight = 200; // Reserve 40px for title and padding
+    const minimapHeight = 180; // Reduced height to fit in the bird-view
 
     // Add title
     minimapSvg
@@ -578,7 +701,15 @@ document.addEventListener("DOMContentLoaded", () => {
             .append("line")
             .attr("stroke", "#999")
             .attr("stroke-width", 0.5)
-            .attr("opacity", 0.8);
+            .attr("opacity", 0.8)
+            .append("title")
+            .text((d) => {
+                let tooltip = `Route: ${d.source} → ${d.target}`;
+                if (d.distance_km) tooltip += `\nDistance: ${d.distance_km} km`;
+                if (d.travel_time_min)
+                    tooltip += `\nTravel time: ${d.travel_time_min} min`;
+                return tooltip;
+            });
 
         updateMinimap();
         console.log("Minimap initialized successfully");
@@ -655,13 +786,29 @@ document.addEventListener("DOMContentLoaded", () => {
         const ty = height / 2 - k * graphY;
         const newTransform = d3.zoomIdentity.translate(tx, ty).scale(k);
 
+        // Use a smooth transition and prevent default behavior
         svg.transition().duration(450).call(zoom.transform, newTransform);
+
+        // Prevent event propagation to avoid unwanted page scrolling
+        event.preventDefault();
+        event.stopPropagation();
     });
+
+    // Make sure the bird view is always visible
+    const ensureBirdViewVisibility = () => {
+        const birdView = document.getElementById("bird-view");
+        if (birdView) {
+            // Ensure the bird view is visible by keeping it in a fixed position
+            birdView.style.position = "sticky";
+            birdView.style.bottom = "0";
+        }
+    };
 
     // Initialize minimap after a delay
     setTimeout(() => {
         initializeMinimap();
         minimapReady = true;
+        ensureBirdViewVisibility();
     }, 100);
 
     console.log(

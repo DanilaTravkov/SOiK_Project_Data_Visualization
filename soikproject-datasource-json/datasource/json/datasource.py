@@ -1,13 +1,15 @@
 import json
 
 from soikproject.api.services.plugin import DataSourcePlugin
+
 from .mappers import convert_json_to_entity
+import os
 
 class JsonDatasource(DataSourcePlugin):
 
     @property
     def filepath(self):
-        return './data.json'
+        return os.path.join(os.path.dirname(__file__), 'data.json')
 
     def name(self):
         return "Json datasource"
@@ -21,4 +23,3 @@ class JsonDatasource(DataSourcePlugin):
             print(json_data)
             nodes, edges = convert_json_to_entity(json_data)
             return nodes, edges
-            
