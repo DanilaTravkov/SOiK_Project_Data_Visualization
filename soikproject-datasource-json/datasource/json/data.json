@@ -1,12 +1,1906 @@
 {
-  "nodes": [
-    { "id": "store1", "type": "Store", "name": "Store A", "address": "Main St 1" },
-    { "id": "store2", "type": "Store", "name": "Store B", "address": "Main St 2" },
-    { "id": "store3", "type": "Store", "name": "Store C", "address": "Main St 3" }
-  ],
-  "edges": [
-    { "id": "route1", "source": "store1", "target": "store2", "distance_km": 10, "travel_time_min": 15 },
-    { "id": "route2", "source": "store2", "target": "store3", "distance_km": 8, "travel_time_min": 12 },
-    { "id": "route3", "source": "store3", "target": "store1", "distance_km": 20, "travel_time_min": 25 }
-  ]
+    "nodes": [
+        {
+            "id": "store001",
+            "type": "Grocery",
+            "name": "Fresh Market Central",
+            "address": "123 Main St"
+        },
+        {
+            "id": "store002",
+            "type": "Pharmacy",
+            "name": "City Health Pharmacy",
+            "address": "456 Oak Ave"
+        },
+        {
+            "id": "store003",
+            "type": "Restaurant",
+            "name": "Mario's Italian Bistro",
+            "address": "789 Pine Rd"
+        },
+        {
+            "id": "store004",
+            "type": "Gas Station",
+            "name": "QuickFuel Express",
+            "address": "321 Highway 1"
+        },
+        {
+            "id": "store005",
+            "type": "Electronics",
+            "name": "TechZone Pro",
+            "address": "654 Tech Blvd"
+        },
+        {
+            "id": "store006",
+            "type": "Clothing",
+            "name": "Fashion Forward",
+            "address": "987 Style St"
+        },
+        {
+            "id": "store007",
+            "type": "Hardware",
+            "name": "Builder's Paradise",
+            "address": "147 Construction Ave"
+        },
+        {
+            "id": "store008",
+            "type": "Bookstore",
+            "name": "Literary Corner",
+            "address": "258 Reading Way"
+        },
+        {
+            "id": "store009",
+            "type": "Coffee Shop",
+            "name": "Bean There Cafe",
+            "address": "369 Brew St"
+        },
+        {
+            "id": "store010",
+            "type": "Bank",
+            "name": "First National Trust",
+            "address": "741 Financial Blvd"
+        },
+        {
+            "id": "store011",
+            "type": "Grocery",
+            "name": "Organic Valley Market",
+            "address": "852 Green Ave"
+        },
+        {
+            "id": "store012",
+            "type": "Pharmacy",
+            "name": "Corner Drug Store",
+            "address": "963 Health St"
+        },
+        {
+            "id": "store013",
+            "type": "Restaurant",
+            "name": "Dragon Palace Chinese",
+            "address": "159 Bamboo Rd"
+        },
+        {
+            "id": "store014",
+            "type": "Gas Station",
+            "name": "FuelMart 24/7",
+            "address": "357 Service Dr"
+        },
+        {
+            "id": "store015",
+            "type": "Electronics",
+            "name": "Digital Dreams",
+            "address": "468 Circuit Ave"
+        },
+        {
+            "id": "store016",
+            "type": "Clothing",
+            "name": "Urban Threads",
+            "address": "579 Fashion Ln"
+        },
+        {
+            "id": "store017",
+            "type": "Hardware",
+            "name": "Fix-It Supply Co",
+            "address": "681 Tool St"
+        },
+        {
+            "id": "store018",
+            "type": "Bookstore",
+            "name": "Page Turner Books",
+            "address": "792 Novel Ave"
+        },
+        {
+            "id": "store019",
+            "type": "Coffee Shop",
+            "name": "Roast & Toast",
+            "address": "814 Coffee Ct"
+        },
+        {
+            "id": "store020",
+            "type": "Bank",
+            "name": "Community Savings",
+            "address": "925 Money St"
+        },
+        {
+            "id": "store021",
+            "type": "Grocery",
+            "name": "Family Foods Plus",
+            "address": "1036 Family Ave"
+        },
+        {
+            "id": "store022",
+            "type": "Pharmacy",
+            "name": "Wellness Pharmacy",
+            "address": "1147 Care Blvd"
+        },
+        {
+            "id": "store023",
+            "type": "Restaurant",
+            "name": "Burger Palace",
+            "address": "1258 Grill St"
+        },
+        {
+            "id": "store024",
+            "type": "Gas Station",
+            "name": "Speedy Gas",
+            "address": "1369 Fast Ln"
+        },
+        {
+            "id": "store025",
+            "type": "Electronics",
+            "name": "Gadget Galaxy",
+            "address": "1470 Innovation Dr"
+        },
+        {
+            "id": "store026",
+            "type": "Clothing",
+            "name": "Style Station",
+            "address": "1581 Trend Ave"
+        },
+        {
+            "id": "store027",
+            "type": "Hardware",
+            "name": "Home Depot Express",
+            "address": "1692 Build St"
+        },
+        {
+            "id": "store028",
+            "type": "Bookstore",
+            "name": "Wisdom Books",
+            "address": "1803 Learning Way"
+        },
+        {
+            "id": "store029",
+            "type": "Coffee Shop",
+            "name": "Morning Brew",
+            "address": "1914 Wake Up St"
+        },
+        {
+            "id": "store030",
+            "type": "Bank",
+            "name": "Metro Credit Union",
+            "address": "2025 Finance Ave"
+        },
+        {
+            "id": "store031",
+            "type": "Grocery",
+            "name": "Super Saver Market",
+            "address": "2136 Budget Blvd"
+        },
+        {
+            "id": "store032",
+            "type": "Pharmacy",
+            "name": "Quick Care Pharmacy",
+            "address": "2247 Medicine St"
+        },
+        {
+            "id": "store033",
+            "type": "Restaurant",
+            "name": "Taco Fiesta",
+            "address": "2358 Spice Rd"
+        },
+        {
+            "id": "store034",
+            "type": "Gas Station",
+            "name": "Highway Hub",
+            "address": "2469 Route 66"
+        },
+        {
+            "id": "store035",
+            "type": "Electronics",
+            "name": "Future Tech",
+            "address": "2570 Tomorrow Ln"
+        },
+        {
+            "id": "store036",
+            "type": "Clothing",
+            "name": "Chic Boutique",
+            "address": "2681 Elegant St"
+        },
+        {
+            "id": "store037",
+            "type": "Hardware",
+            "name": "Tool Time",
+            "address": "2792 Workshop Ave"
+        },
+        {
+            "id": "store038",
+            "type": "Bookstore",
+            "name": "Story Land",
+            "address": "2803 Tale St"
+        },
+        {
+            "id": "store039",
+            "type": "Coffee Shop",
+            "name": "Espresso Express",
+            "address": "2914 Rush Ave"
+        },
+        {
+            "id": "store040",
+            "type": "Bank",
+            "name": "Trust Bank",
+            "address": "3025 Security Blvd"
+        },
+        {
+            "id": "store041",
+            "type": "Grocery",
+            "name": "Fresh & Fast Market",
+            "address": "3136 Quick St"
+        },
+        {
+            "id": "store042",
+            "type": "Pharmacy",
+            "name": "Health First Pharmacy",
+            "address": "3247 Vitality Ave"
+        },
+        {
+            "id": "store043",
+            "type": "Restaurant",
+            "name": "Pizza Paradise",
+            "address": "3358 Cheese Rd"
+        },
+        {
+            "id": "store044",
+            "type": "Gas Station",
+            "name": "Fill Up Station",
+            "address": "3469 Pump Ln"
+        },
+        {
+            "id": "store045",
+            "type": "Electronics",
+            "name": "Circuit City",
+            "address": "3570 Electric Ave"
+        },
+        {
+            "id": "store046",
+            "type": "Clothing",
+            "name": "Wardrobe Wonders",
+            "address": "3681 Closet St"
+        },
+        {
+            "id": "store047",
+            "type": "Hardware",
+            "name": "Handy Hardware",
+            "address": "3792 Fix It Blvd"
+        },
+        {
+            "id": "store048",
+            "type": "Bookstore",
+            "name": "Chapter & Verse",
+            "address": "3803 Bible St"
+        },
+        {
+            "id": "store049",
+            "type": "Coffee Shop",
+            "name": "Caffeine Corner",
+            "address": "3914 Energy Ave"
+        },
+        {
+            "id": "store050",
+            "type": "Bank",
+            "name": "Valley Bank",
+            "address": "4025 Hill St"
+        },
+        {
+            "id": "store051",
+            "type": "Grocery",
+            "name": "Corner Market",
+            "address": "4136 Intersection Ave"
+        },
+        {
+            "id": "store052",
+            "type": "Pharmacy",
+            "name": "Neighborhood Pharmacy",
+            "address": "4247 Local St"
+        },
+        {
+            "id": "store053",
+            "type": "Restaurant",
+            "name": "Sushi Zen",
+            "address": "4358 Wasabi Way"
+        },
+        {
+            "id": "store054",
+            "type": "Gas Station",
+            "name": "Energy Plus",
+            "address": "4469 Power Rd"
+        },
+        {
+            "id": "store055",
+            "type": "Electronics",
+            "name": "Byte Size Tech",
+            "address": "4570 Data Dr"
+        },
+        {
+            "id": "store056",
+            "type": "Clothing",
+            "name": "Trend Setters",
+            "address": "4681 Hip St"
+        },
+        {
+            "id": "store057",
+            "type": "Hardware",
+            "name": "DIY Central",
+            "address": "4792 Project Ave"
+        },
+        {
+            "id": "store058",
+            "type": "Bookstore",
+            "name": "Knowledge Nook",
+            "address": "4803 Smart St"
+        },
+        {
+            "id": "store059",
+            "type": "Coffee Shop",
+            "name": "Daily Grind",
+            "address": "4914 Routine Ave"
+        },
+        {
+            "id": "store060",
+            "type": "Bank",
+            "name": "Secure Savings",
+            "address": "5025 Safe St"
+        },
+        {
+            "id": "store061",
+            "type": "Grocery",
+            "name": "Market Square",
+            "address": "5136 Plaza Ave"
+        },
+        {
+            "id": "store062",
+            "type": "Pharmacy",
+            "name": "Remedy Pharmacy",
+            "address": "5247 Cure St"
+        },
+        {
+            "id": "store063",
+            "type": "Restaurant",
+            "name": "Steakhouse Supreme",
+            "address": "5358 Beef Blvd"
+        },
+        {
+            "id": "store064",
+            "type": "Gas Station",
+            "name": "Fuel Zone",
+            "address": "5469 Tank Ln"
+        },
+        {
+            "id": "store065",
+            "type": "Electronics",
+            "name": "Smart Solutions",
+            "address": "5570 Clever Ave"
+        },
+        {
+            "id": "store066",
+            "type": "Clothing",
+            "name": "Fashion Hub",
+            "address": "5681 Style Center"
+        },
+        {
+            "id": "store067",
+            "type": "Hardware",
+            "name": "Build Right",
+            "address": "5792 Construction Way"
+        },
+        {
+            "id": "store068",
+            "type": "Bookstore",
+            "name": "Reading Rainbow",
+            "address": "5803 Color St"
+        },
+        {
+            "id": "store069",
+            "type": "Coffee Shop",
+            "name": "Brew & View",
+            "address": "5914 Scenic Ave"
+        },
+        {
+            "id": "store070",
+            "type": "Bank",
+            "name": "Premier Bank",
+            "address": "6025 Elite St"
+        },
+        {
+            "id": "store071",
+            "type": "Grocery",
+            "name": "Food Depot",
+            "address": "6136 Supply Ave"
+        },
+        {
+            "id": "store072",
+            "type": "Pharmacy",
+            "name": "Care Plus Pharmacy",
+            "address": "6247 Support St"
+        },
+        {
+            "id": "store073",
+            "type": "Restaurant",
+            "name": "Mediterranean Grill",
+            "address": "6358 Olive Rd"
+        },
+        {
+            "id": "store074",
+            "type": "Gas Station",
+            "name": "Go Gas",
+            "address": "6469 Move Ln"
+        },
+        {
+            "id": "store075",
+            "type": "Electronics",
+            "name": "Tech Trends",
+            "address": "6570 Modern Ave"
+        },
+        {
+            "id": "store076",
+            "type": "Clothing",
+            "name": "Casual Corner",
+            "address": "6681 Relaxed St"
+        },
+        {
+            "id": "store077",
+            "type": "Hardware",
+            "name": "Master Builder",
+            "address": "6792 Expert Way"
+        },
+        {
+            "id": "store078",
+            "type": "Bookstore",
+            "name": "Literary Lounge",
+            "address": "6803 Comfort St"
+        },
+        {
+            "id": "store079",
+            "type": "Coffee Shop",
+            "name": "Perk Up Cafe",
+            "address": "6914 Alert Ave"
+        },
+        {
+            "id": "store080",
+            "type": "Bank",
+            "name": "Central Bank",
+            "address": "7025 Middle St"
+        },
+        {
+            "id": "store081",
+            "type": "Grocery",
+            "name": "Green Grocer",
+            "address": "7136 Eco Ave"
+        },
+        {
+            "id": "store082",
+            "type": "Pharmacy",
+            "name": "Family Pharmacy",
+            "address": "7247 Relative St"
+        },
+        {
+            "id": "store083",
+            "type": "Restaurant",
+            "name": "BBQ Pit Stop",
+            "address": "7358 Smoke Rd"
+        },
+        {
+            "id": "store084",
+            "type": "Gas Station",
+            "name": "Mile Marker",
+            "address": "7469 Distance Ln"
+        },
+        {
+            "id": "store085",
+            "type": "Electronics",
+            "name": "Digital Domain",
+            "address": "7570 Virtual Ave"
+        },
+        {
+            "id": "store086",
+            "type": "Clothing",
+            "name": "Outfit Express",
+            "address": "7681 Quick Style St"
+        },
+        {
+            "id": "store087",
+            "type": "Hardware",
+            "name": "Repair Shop",
+            "address": "7792 Maintenance Way"
+        },
+        {
+            "id": "store088",
+            "type": "Bookstore",
+            "name": "Novel Ideas",
+            "address": "7803 Creative St"
+        },
+        {
+            "id": "store089",
+            "type": "Coffee Shop",
+            "name": "Steam & Beans",
+            "address": "7914 Hot Ave"
+        },
+        {
+            "id": "store090",
+            "type": "Bank",
+            "name": "Reliable Bank",
+            "address": "8025 Trust St"
+        },
+        {
+            "id": "store091",
+            "type": "Grocery",
+            "name": "Quick Shop Market",
+            "address": "8136 Fast Ave"
+        },
+        {
+            "id": "store092",
+            "type": "Pharmacy",
+            "name": "Express Pharmacy",
+            "address": "8247 Rapid St"
+        },
+        {
+            "id": "store093",
+            "type": "Restaurant",
+            "name": "Diner Deluxe",
+            "address": "8358 Classic Rd"
+        },
+        {
+            "id": "store094",
+            "type": "Gas Station",
+            "name": "Pump & Go",
+            "address": "8469 Quick Fill Ln"
+        },
+        {
+            "id": "store095",
+            "type": "Electronics",
+            "name": "Gadget Grove",
+            "address": "8570 Device Ave"
+        },
+        {
+            "id": "store096",
+            "type": "Clothing",
+            "name": "Style Studio",
+            "address": "8681 Design St"
+        },
+        {
+            "id": "store097",
+            "type": "Hardware",
+            "name": "Tool Shed",
+            "address": "8792 Equipment Way"
+        },
+        {
+            "id": "store098",
+            "type": "Bookstore",
+            "name": "Page Palace",
+            "address": "8803 Royal St"
+        },
+        {
+            "id": "store099",
+            "type": "Coffee Shop",
+            "name": "Java Junction",
+            "address": "8914 Connect Ave"
+        },
+        {
+            "id": "store100",
+            "type": "Bank",
+            "name": "Citizens Bank",
+            "address": "9025 People St"
+        },
+        {
+            "id": "store101",
+            "type": "Grocery",
+            "name": "Harvest Market",
+            "address": "9136 Season Ave"
+        },
+        {
+            "id": "store102",
+            "type": "Pharmacy",
+            "name": "Healing Hands Pharmacy",
+            "address": "9247 Touch St"
+        },
+        {
+            "id": "store103",
+            "type": "Restaurant",
+            "name": "Global Cuisine",
+            "address": "9358 World Rd"
+        },
+        {
+            "id": "store104",
+            "type": "Gas Station",
+            "name": "Road Runner",
+            "address": "9469 Speed Ln"
+        },
+        {
+            "id": "store105",
+            "type": "Electronics",
+            "name": "Innovation Station",
+            "address": "9570 New Ave"
+        },
+        {
+            "id": "store106",
+            "type": "Clothing",
+            "name": "Fashion Factory",
+            "address": "9681 Production St"
+        },
+        {
+            "id": "store107",
+            "type": "Hardware",
+            "name": "Construction Corner",
+            "address": "9792 Build Way"
+        },
+        {
+            "id": "store108",
+            "type": "Bookstore",
+            "name": "Wisdom Well",
+            "address": "9803 Deep St"
+        },
+        {
+            "id": "store109",
+            "type": "Coffee Shop",
+            "name": "Aroma Cafe",
+            "address": "9914 Smell Ave"
+        },
+        {
+            "id": "store110",
+            "type": "Bank",
+            "name": "Mountain Bank",
+            "address": "10025 Peak St"
+        },
+        {
+            "id": "store111",
+            "type": "Grocery",
+            "name": "City Center Market",
+            "address": "10136 Urban Ave"
+        },
+        {
+            "id": "store112",
+            "type": "Pharmacy",
+            "name": "Downtown Pharmacy",
+            "address": "10247 Metro St"
+        },
+        {
+            "id": "store113",
+            "type": "Restaurant",
+            "name": "Fusion Flavors",
+            "address": "10358 Mix Rd"
+        },
+        {
+            "id": "store114",
+            "type": "Gas Station",
+            "name": "Metro Gas",
+            "address": "10469 City Ln"
+        },
+        {
+            "id": "store115",
+            "type": "Electronics",
+            "name": "Future Electronics",
+            "address": "10570 Tomorrow Ave"
+        },
+        {
+            "id": "store116",
+            "type": "Clothing",
+            "name": "Metro Style",
+            "address": "10681 Downtown St"
+        },
+        {
+            "id": "store117",
+            "type": "Hardware",
+            "name": "Urban Tools",
+            "address": "10792 City Way"
+        },
+        {
+            "id": "store118",
+            "type": "Bookstore",
+            "name": "Metropolitan Books",
+            "address": "10803 Big St"
+        },
+        {
+            "id": "store119",
+            "type": "Coffee Shop",
+            "name": "City Roast",
+            "address": "10914 Urban Ave"
+        },
+        {
+            "id": "store120",
+            "type": "Bank",
+            "name": "Skyline Bank",
+            "address": "11025 High St"
+        },
+        {
+            "id": "store121",
+            "type": "Grocery",
+            "name": "Neighborhood Market",
+            "address": "11136 Local Ave"
+        },
+        {
+            "id": "store122",
+            "type": "Pharmacy",
+            "name": "Community Pharmacy",
+            "address": "11247 Together St"
+        },
+        {
+            "id": "store123",
+            "type": "Restaurant",
+            "name": "Home Style Kitchen",
+            "address": "11358 Comfort Rd"
+        },
+        {
+            "id": "store124",
+            "type": "Gas Station",
+            "name": "Corner Gas",
+            "address": "11469 Intersection Ln"
+        },
+        {
+            "id": "store125",
+            "type": "Electronics",
+            "name": "Tech Hub",
+            "address": "11570 Center Ave"
+        },
+        {
+            "id": "store126",
+            "type": "Clothing",
+            "name": "Local Fashion",
+            "address": "11681 Area St"
+        },
+        {
+            "id": "store127",
+            "type": "Hardware",
+            "name": "Neighborhood Hardware",
+            "address": "11792 Close Way"
+        },
+        {
+            "id": "store128",
+            "type": "Bookstore",
+            "name": "Community Library",
+            "address": "11803 Public St"
+        },
+        {
+            "id": "store129",
+            "type": "Coffee Shop",
+            "name": "Local Grind",
+            "address": "11914 Near Ave"
+        },
+        {
+            "id": "store130",
+            "type": "Bank",
+            "name": "Riverside Bank",
+            "address": "12025 Water St"
+        },
+        {
+            "id": "store131",
+            "type": "Grocery",
+            "name": "Riverside Market",
+            "address": "12136 Flow Ave"
+        },
+        {
+            "id": "store132",
+            "type": "Pharmacy",
+            "name": "Waterside Pharmacy",
+            "address": "12247 Stream St"
+        },
+        {
+            "id": "store133",
+            "type": "Restaurant",
+            "name": "Riverside Grill",
+            "address": "12358 Shore Rd"
+        },
+        {
+            "id": "store134",
+            "type": "Gas Station",
+            "name": "Bridge Gas",
+            "address": "12469 Cross Ln"
+        },
+        {
+            "id": "store135",
+            "type": "Electronics",
+            "name": "River Tech",
+            "address": "12570 Current Ave"
+        },
+        {
+            "id": "store136",
+            "type": "Clothing",
+            "name": "Water's Edge",
+            "address": "12681 Bank St"
+        },
+        {
+            "id": "store137",
+            "type": "Hardware",
+            "name": "Marine Hardware",
+            "address": "12792 Boat Way"
+        },
+        {
+            "id": "store138",
+            "type": "Bookstore",
+            "name": "River Stories",
+            "address": "12803 Tale St"
+        },
+        {
+            "id": "store139",
+            "type": "Coffee Shop",
+            "name": "Riverside Roast",
+            "address": "12914 Fresh Ave"
+        },
+        {
+            "id": "store140",
+            "type": "Bank",
+            "name": "Hilltop Bank",
+            "address": "13025 Summit St"
+        },
+        {
+            "id": "store141",
+            "type": "Grocery",
+            "name": "Peak Market",
+            "address": "13136 Top Ave"
+        },
+        {
+            "id": "store142",
+            "type": "Pharmacy",
+            "name": "Mountain Pharmacy",
+            "address": "13247 High St"
+        },
+        {
+            "id": "store143",
+            "type": "Restaurant",
+            "name": "Summit Steakhouse",
+            "address": "13358 View Rd"
+        },
+        {
+            "id": "store144",
+            "type": "Gas Station",
+            "name": "Hilltop Gas",
+            "address": "13469 Climb Ln"
+        },
+        {
+            "id": "store145",
+            "type": "Electronics",
+            "name": "Peak Performance",
+            "address": "13570 Maximum Ave"
+        },
+        {
+            "id": "store146",
+            "type": "Clothing",
+            "name": "Mountain Wear",
+            "address": "13681 Outdoor St"
+        },
+        {
+            "id": "store147",
+            "type": "Hardware",
+            "name": "Alpine Tools",
+            "address": "13792 Adventure Way"
+        },
+        {
+            "id": "store148",
+            "type": "Bookstore",
+            "name": "Peak Reading",
+            "address": "13803 Summit St"
+        },
+        {
+            "id": "store149",
+            "type": "Coffee Shop",
+            "name": "Mountain Brew",
+            "address": "13914 Altitude Ave"
+        },
+        {
+            "id": "store150",
+            "type": "Bank",
+            "name": "Sunset Bank",
+            "address": "14025 Evening St"
+        },
+        {
+            "id": "store151",
+            "type": "Grocery",
+            "name": "Sunset Market",
+            "address": "14136 Twilight Ave"
+        },
+        {
+            "id": "store152",
+            "type": "Pharmacy",
+            "name": "Evening Pharmacy",
+            "address": "14247 Dusk St"
+        },
+        {
+            "id": "store153",
+            "type": "Restaurant",
+            "name": "Sunset Bistro",
+            "address": "14358 Orange Rd"
+        },
+        {
+            "id": "store154",
+            "type": "Gas Station",
+            "name": "Twilight Gas",
+            "address": "14469 Night Ln"
+        },
+        {
+            "id": "store155",
+            "type": "Electronics",
+            "name": "Evening Electronics",
+            "address": "14570 Late Ave"
+        },
+        {
+            "id": "store156",
+            "type": "Clothing",
+            "name": "Night Fashion",
+            "address": "14681 Dark St"
+        },
+        {
+            "id": "store157",
+            "type": "Hardware",
+            "name": "Sunset Tools",
+            "address": "14792 End Way"
+        },
+        {
+            "id": "store158",
+            "type": "Bookstore",
+            "name": "Evening Stories",
+            "address": "14803 Calm St"
+        },
+        {
+            "id": "store159",
+            "type": "Coffee Shop",
+            "name": "Sunset Sip",
+            "address": "14914 Peaceful Ave"
+        },
+        {
+            "id": "store160",
+            "type": "Bank",
+            "name": "Sunrise Bank",
+            "address": "15025 Dawn St"
+        },
+        {
+            "id": "store161",
+            "type": "Grocery",
+            "name": "Early Bird Market",
+            "address": "15136 Morning Ave"
+        },
+        {
+            "id": "store162",
+            "type": "Pharmacy",
+            "name": "Dawn Pharmacy",
+            "address": "15247 Early St"
+        },
+        {
+            "id": "store163",
+            "type": "Restaurant",
+            "name": "Sunrise Cafe",
+            "address": "15358 Fresh Rd"
+        },
+        {
+            "id": "store164",
+            "type": "Gas Station",
+            "name": "Dawn Gas",
+            "address": "15469 Start Ln"
+        },
+        {
+            "id": "store165",
+            "type": "Electronics",
+            "name": "Morning Tech",
+            "address": "15570 Begin Ave"
+        },
+        {
+            "id": "store166",
+            "type": "Clothing",
+            "name": "Early Style",
+            "address": "15681 First St"
+        },
+        {
+            "id": "store167",
+            "type": "Hardware",
+            "name": "Dawn Tools",
+            "address": "15792 Opening Way"
+        },
+        {
+            "id": "store168",
+            "type": "Bookstore",
+            "name": "Morning Pages",
+            "address": "15803 Start St"
+        },
+        {
+            "id": "store169",
+            "type": "Coffee Shop",
+            "name": "Dawn Brew",
+            "address": "15914 Wake Ave"
+        },
+        {
+            "id": "store170",
+            "type": "Bank",
+            "name": "Forest Bank",
+            "address": "16025 Tree St"
+        },
+        {
+            "id": "store171",
+            "type": "Grocery",
+            "name": "Woodland Market",
+            "address": "16136 Nature Ave"
+        },
+        {
+            "id": "store172",
+            "type": "Pharmacy",
+            "name": "Forest Pharmacy",
+            "address": "16247 Green St"
+        },
+        {
+            "id": "store173",
+            "type": "Restaurant",
+            "name": "Tree House Grill",
+            "address": "16358 Branch Rd"
+        },
+        {
+            "id": "store174",
+            "type": "Gas Station",
+            "name": "Forest Gas",
+            "address": "16469 Trail Ln"
+        },
+        {
+            "id": "store175",
+            "type": "Electronics",
+            "name": "Nature Tech",
+            "address": "16570 Wild Ave"
+        },
+        {
+            "id": "store176",
+            "type": "Clothing",
+            "name": "Forest Fashion",
+            "address": "16681 Leaf St"
+        },
+        {
+            "id": "store177",
+            "type": "Hardware",
+            "name": "Wilderness Tools",
+            "address": "16792 Outdoor Way"
+        },
+        {
+            "id": "store178",
+            "type": "Bookstore",
+            "name": "Forest Tales",
+            "address": "16803 Story St"
+        },
+        {
+            "id": "store179",
+            "type": "Coffee Shop",
+            "name": "Forest Roast",
+            "address": "16914 Natural Ave"
+        },
+        {
+            "id": "store180",
+            "type": "Bank",
+            "name": "Ocean Bank",
+            "address": "17025 Wave St"
+        },
+        {
+            "id": "store181",
+            "type": "Grocery",
+            "name": "Seaside Market",
+            "address": "17136 Coast Ave"
+        },
+        {
+            "id": "store182",
+            "type": "Pharmacy",
+            "name": "Ocean Pharmacy",
+            "address": "17247 Salt St"
+        },
+        {
+            "id": "store183",
+            "type": "Restaurant",
+            "name": "Seafood Palace",
+            "address": "17358 Fish Rd"
+        },
+        {
+            "id": "store184",
+            "type": "Gas Station",
+            "name": "Harbor Gas",
+            "address": "17469 Port Ln"
+        },
+        {
+            "id": "store185",
+            "type": "Electronics",
+            "name": "Marine Electronics",
+            "address": "17570 Tide Ave"
+        },
+        {
+            "id": "store186",
+            "type": "Clothing",
+            "name": "Beach Wear",
+            "address": "17681 Sand St"
+        },
+        {
+            "id": "store187",
+            "type": "Hardware",
+            "name": "Marina Hardware",
+            "address": "17792 Dock Way"
+        },
+        {
+            "id": "store188",
+            "type": "Bookstore",
+            "name": "Ocean Stories",
+            "address": "17803 Deep St"
+        },
+        {
+            "id": "store189",
+            "type": "Coffee Shop",
+            "name": "Seaside Sip",
+            "address": "17914 Breeze Ave"
+        },
+        {
+            "id": "store190",
+            "type": "Bank",
+            "name": "Desert Bank",
+            "address": "18025 Sand St"
+        },
+        {
+            "id": "store191",
+            "type": "Grocery",
+            "name": "Oasis Market",
+            "address": "18136 Mirage Ave"
+        },
+        {
+            "id": "store192",
+            "type": "Pharmacy",
+            "name": "Desert Pharmacy",
+            "address": "18247 Dry St"
+        },
+        {
+            "id": "store193",
+            "type": "Restaurant",
+            "name": "Cactus Cantina",
+            "address": "18358 Spice Rd"
+        },
+        {
+            "id": "store194",
+            "type": "Gas Station",
+            "name": "Desert Gas",
+            "address": "18469 Heat Ln"
+        },
+        {
+            "id": "store195",
+            "type": "Electronics",
+            "name": "Mirage Tech",
+            "address": "18570 Hot Ave"
+        },
+        {
+            "id": "store196",
+            "type": "Clothing",
+            "name": "Desert Style",
+            "address": "18681 Sun St"
+        },
+        {
+            "id": "store197",
+            "type": "Hardware",
+            "name": "Oasis Tools",
+            "address": "18792 Shade Way"
+        },
+        {
+            "id": "store198",
+            "type": "Bookstore",
+            "name": "Desert Tales",
+            "address": "18803 Story St"
+        },
+        {
+            "id": "store199",
+            "type": "Coffee Shop",
+            "name": "Oasis Brew",
+            "address": "18914 Cool Ave"
+        },
+        {
+            "id": "store200",
+            "type": "Bank",
+            "name": "Central Plaza Bank",
+            "address": "19025 Hub St"
+        }
+    ],
+    "edges": [
+        {
+            "id": "route001",
+            "source": "store001",
+            "target": "store002",
+            "distance_km": 2.5,
+            "travel_time_min": 8
+        },
+        {
+            "id": "route002",
+            "source": "store001",
+            "target": "store011",
+            "distance_km": 1.8,
+            "travel_time_min": 6
+        },
+        {
+            "id": "route003",
+            "source": "store002",
+            "target": "store012",
+            "distance_km": 3.2,
+            "travel_time_min": 10
+        },
+        {
+            "id": "route004",
+            "source": "store003",
+            "target": "store013",
+            "distance_km": 4.1,
+            "travel_time_min": 12
+        },
+        {
+            "id": "route005",
+            "source": "store004",
+            "target": "store014",
+            "distance_km": 5.5,
+            "travel_time_min": 15
+        },
+        {
+            "id": "route006",
+            "source": "store005",
+            "target": "store015",
+            "distance_km": 2.8,
+            "travel_time_min": 9
+        },
+        {
+            "id": "route007",
+            "source": "store006",
+            "target": "store016",
+            "distance_km": 3.6,
+            "travel_time_min": 11
+        },
+        {
+            "id": "route008",
+            "source": "store007",
+            "target": "store017",
+            "distance_km": 4.2,
+            "travel_time_min": 13
+        },
+        {
+            "id": "route009",
+            "source": "store008",
+            "target": "store018",
+            "distance_km": 2.1,
+            "travel_time_min": 7
+        },
+        {
+            "id": "route010",
+            "source": "store009",
+            "target": "store019",
+            "distance_km": 1.9,
+            "travel_time_min": 6
+        },
+        {
+            "id": "route011",
+            "source": "store010",
+            "target": "store020",
+            "distance_km": 6.3,
+            "travel_time_min": 18
+        },
+        {
+            "id": "route012",
+            "source": "store011",
+            "target": "store021",
+            "distance_km": 3.7,
+            "travel_time_min": 11
+        },
+        {
+            "id": "route013",
+            "source": "store012",
+            "target": "store022",
+            "distance_km": 2.4,
+            "travel_time_min": 8
+        },
+        {
+            "id": "route014",
+            "source": "store013",
+            "target": "store023",
+            "distance_km": 4.8,
+            "travel_time_min": 14
+        },
+        {
+            "id": "route015",
+            "source": "store014",
+            "target": "store024",
+            "distance_km": 5.2,
+            "travel_time_min": 16
+        },
+        {
+            "id": "route016",
+            "source": "store015",
+            "target": "store025",
+            "distance_km": 3.1,
+            "travel_time_min": 10
+        },
+        {
+            "id": "route017",
+            "source": "store016",
+            "target": "store026",
+            "distance_km": 2.7,
+            "travel_time_min": 9
+        },
+        {
+            "id": "route018",
+            "source": "store017",
+            "target": "store027",
+            "distance_km": 4.5,
+            "travel_time_min": 13
+        },
+        {
+            "id": "route019",
+            "source": "store018",
+            "target": "store028",
+            "distance_km": 3.8,
+            "travel_time_min": 12
+        },
+        {
+            "id": "route020",
+            "source": "store019",
+            "target": "store029",
+            "distance_km": 2.3,
+            "travel_time_min": 8
+        },
+        {
+            "id": "route021",
+            "source": "store020",
+            "target": "store030",
+            "distance_km": 7.1,
+            "travel_time_min": 20
+        },
+        {
+            "id": "route022",
+            "source": "store021",
+            "target": "store031",
+            "distance_km": 3.4,
+            "travel_time_min": 11
+        },
+        {
+            "id": "route023",
+            "source": "store022",
+            "target": "store032",
+            "distance_km": 2.9,
+            "travel_time_min": 9
+        },
+        {
+            "id": "route024",
+            "source": "store023",
+            "target": "store033",
+            "distance_km": 5.6,
+            "travel_time_min": 17
+        },
+        {
+            "id": "route025",
+            "source": "store024",
+            "target": "store034",
+            "distance_km": 6.8,
+            "travel_time_min": 19
+        },
+        {
+            "id": "route026",
+            "source": "store025",
+            "target": "store035",
+            "distance_km": 4.3,
+            "travel_time_min": 13
+        },
+        {
+            "id": "route027",
+            "source": "store026",
+            "target": "store036",
+            "distance_km": 3.5,
+            "travel_time_min": 11
+        },
+        {
+            "id": "route028",
+            "source": "store027",
+            "target": "store037",
+            "distance_km": 5.1,
+            "travel_time_min": 15
+        },
+        {
+            "id": "route029",
+            "source": "store028",
+            "target": "store038",
+            "distance_km": 4.7,
+            "travel_time_min": 14
+        },
+        {
+            "id": "route030",
+            "source": "store029",
+            "target": "store039",
+            "distance_km": 2.6,
+            "travel_time_min": 8
+        },
+        {
+            "id": "route031",
+            "source": "store030",
+            "target": "store040",
+            "distance_km": 8.2,
+            "travel_time_min": 22
+        },
+        {
+            "id": "route032",
+            "source": "store031",
+            "target": "store041",
+            "distance_km": 3.9,
+            "travel_time_min": 12
+        },
+        {
+            "id": "route033",
+            "source": "store032",
+            "target": "store042",
+            "distance_km": 3.3,
+            "travel_time_min": 10
+        },
+        {
+            "id": "route034",
+            "source": "store033",
+            "target": "store043",
+            "distance_km": 6.4,
+            "travel_time_min": 18
+        },
+        {
+            "id": "route035",
+            "source": "store034",
+            "target": "store044",
+            "distance_km": 7.5,
+            "travel_time_min": 21
+        },
+        {
+            "id": "route036",
+            "source": "store035",
+            "target": "store045",
+            "distance_km": 4.8,
+            "travel_time_min": 14
+        },
+        {
+            "id": "route037",
+            "source": "store036",
+            "target": "store046",
+            "distance_km": 4.1,
+            "travel_time_min": 12
+        },
+        {
+            "id": "route038",
+            "source": "store037",
+            "target": "store047",
+            "distance_km": 5.7,
+            "travel_time_min": 16
+        },
+        {
+            "id": "route039",
+            "source": "store038",
+            "target": "store048",
+            "distance_km": 5.3,
+            "travel_time_min": 15
+        },
+        {
+            "id": "route040",
+            "source": "store039",
+            "target": "store049",
+            "distance_km": 3.2,
+            "travel_time_min": 10
+        },
+        {
+            "id": "route041",
+            "source": "store040",
+            "target": "store050",
+            "distance_km": 9.1,
+            "travel_time_min": 24
+        },
+        {
+            "id": "route042",
+            "source": "store041",
+            "target": "store051",
+            "distance_km": 4.4,
+            "travel_time_min": 13
+        },
+        {
+            "id": "route043",
+            "source": "store042",
+            "target": "store052",
+            "distance_km": 3.7,
+            "travel_time_min": 11
+        },
+        {
+            "id": "route044",
+            "source": "store043",
+            "target": "store053",
+            "distance_km": 7.2,
+            "travel_time_min": 20
+        },
+        {
+            "id": "route045",
+            "source": "store044",
+            "target": "store054",
+            "distance_km": 8.3,
+            "travel_time_min": 23
+        },
+        {
+            "id": "route046",
+            "source": "store045",
+            "target": "store055",
+            "distance_km": 5.4,
+            "travel_time_min": 16
+        },
+        {
+            "id": "route047",
+            "source": "store046",
+            "target": "store056",
+            "distance_km": 4.6,
+            "travel_time_min": 14
+        },
+        {
+            "id": "route048",
+            "source": "store047",
+            "target": "store057",
+            "distance_km": 6.3,
+            "travel_time_min": 18
+        },
+        {
+            "id": "route049",
+            "source": "store048",
+            "target": "store058",
+            "distance_km": 5.8,
+            "travel_time_min": 17
+        },
+        {
+            "id": "route050",
+            "source": "store049",
+            "target": "store059",
+            "distance_km": 3.6,
+            "travel_time_min": 11
+        },
+        {
+            "id": "route051",
+            "source": "store001",
+            "target": "store003",
+            "distance_km": 3.4,
+            "travel_time_min": 10
+        },
+        {
+            "id": "route052",
+            "source": "store002",
+            "target": "store004",
+            "distance_km": 4.7,
+            "travel_time_min": 14
+        },
+        {
+            "id": "route053",
+            "source": "store005",
+            "target": "store007",
+            "distance_km": 2.9,
+            "travel_time_min": 9
+        },
+        {
+            "id": "route054",
+            "source": "store006",
+            "target": "store008",
+            "distance_km": 3.8,
+            "travel_time_min": 12
+        },
+        {
+            "id": "route055",
+            "source": "store009",
+            "target": "store010",
+            "distance_km": 5.1,
+            "travel_time_min": 15
+        },
+        {
+            "id": "route056",
+            "source": "store060",
+            "target": "store070",
+            "distance_km": 6.5,
+            "travel_time_min": 18
+        },
+        {
+            "id": "route057",
+            "source": "store070",
+            "target": "store080",
+            "distance_km": 7.2,
+            "travel_time_min": 20
+        },
+        {
+            "id": "route058",
+            "source": "store080",
+            "target": "store090",
+            "distance_km": 8.1,
+            "travel_time_min": 22
+        },
+        {
+            "id": "route059",
+            "source": "store090",
+            "target": "store100",
+            "distance_km": 6.9,
+            "travel_time_min": 19
+        },
+        {
+            "id": "route060",
+            "source": "store100",
+            "target": "store110",
+            "distance_km": 7.8,
+            "travel_time_min": 21
+        },
+        {
+            "id": "route061",
+            "source": "store110",
+            "target": "store120",
+            "distance_km": 8.5,
+            "travel_time_min": 23
+        },
+        {
+            "id": "route062",
+            "source": "store120",
+            "target": "store130",
+            "distance_km": 9.2,
+            "travel_time_min": 25
+        },
+        {
+            "id": "route063",
+            "source": "store130",
+            "target": "store140",
+            "distance_km": 10.1,
+            "travel_time_min": 27
+        },
+        {
+            "id": "route064",
+            "source": "store140",
+            "target": "store150",
+            "distance_km": 8.7,
+            "travel_time_min": 24
+        },
+        {
+            "id": "route065",
+            "source": "store150",
+            "target": "store160",
+            "distance_km": 9.4,
+            "travel_time_min": 26
+        },
+        {
+            "id": "route066",
+            "source": "store160",
+            "target": "store170",
+            "distance_km": 10.8,
+            "travel_time_min": 29
+        },
+        {
+            "id": "route067",
+            "source": "store170",
+            "target": "store180",
+            "distance_km": 12.3,
+            "travel_time_min": 32
+        },
+        {
+            "id": "route068",
+            "source": "store180",
+            "target": "store190",
+            "distance_km": 15.6,
+            "travel_time_min": 38
+        },
+        {
+            "id": "route069",
+            "source": "store190",
+            "target": "store200",
+            "distance_km": 11.2,
+            "travel_time_min": 30
+        },
+        {
+            "id": "route070",
+            "source": "store200",
+            "target": "store001",
+            "distance_km": 13.7,
+            "travel_time_min": 35
+        },
+        {
+            "id": "route071",
+            "source": "store061",
+            "target": "store062",
+            "distance_km": 2.1,
+            "travel_time_min": 7
+        },
+        {
+            "id": "route072",
+            "source": "store063",
+            "target": "store064",
+            "distance_km": 3.5,
+            "travel_time_min": 11
+        },
+        {
+            "id": "route073",
+            "source": "store065",
+            "target": "store066",
+            "distance_km": 2.8,
+            "travel_time_min": 9
+        },
+        {
+            "id": "route074",
+            "source": "store067",
+            "target": "store068",
+            "distance_km": 4.2,
+            "travel_time_min": 13
+        },
+        {
+            "id": "route075",
+            "source": "store069",
+            "target": "store079",
+            "distance_km": 5.6,
+            "travel_time_min": 16
+        },
+        {
+            "id": "route076",
+            "source": "store071",
+            "target": "store072",
+            "distance_km": 1.9,
+            "travel_time_min": 6
+        },
+        {
+            "id": "route077",
+            "source": "store073",
+            "target": "store074",
+            "distance_km": 3.1,
+            "travel_time_min": 10
+        },
+        {
+            "id": "route078",
+            "source": "store075",
+            "target": "store076",
+            "distance_km": 2.4,
+            "travel_time_min": 8
+        },
+        {
+            "id": "route079",
+            "source": "store077",
+            "target": "store078",
+            "distance_km": 3.7,
+            "travel_time_min": 12
+        },
+        {
+            "id": "route080",
+            "source": "store081",
+            "target": "store082",
+            "distance_km": 2.2,
+            "travel_time_min": 7
+        },
+        {
+            "id": "route081",
+            "source": "store083",
+            "target": "store084",
+            "distance_km": 4.8,
+            "travel_time_min": 14
+        },
+        {
+            "id": "route082",
+            "source": "store085",
+            "target": "store086",
+            "distance_km": 3.3,
+            "travel_time_min": 10
+        },
+        {
+            "id": "route083",
+            "source": "store087",
+            "target": "store088",
+            "distance_km": 2.7,
+            "travel_time_min": 9
+        },
+        {
+            "id": "route084",
+            "source": "store089",
+            "target": "store099",
+            "distance_km": 6.1,
+            "travel_time_min": 17
+        },
+        {
+            "id": "route085",
+            "source": "store091",
+            "target": "store092",
+            "distance_km": 1.8,
+            "travel_time_min": 6
+        },
+        {
+            "id": "route086",
+            "source": "store093",
+            "target": "store094",
+            "distance_km": 3.9,
+            "travel_time_min": 12
+        },
+        {
+            "id": "route087",
+            "source": "store095",
+            "target": "store096",
+            "distance_km": 2.5,
+            "travel_time_min": 8
+        },
+        {
+            "id": "route088",
+            "source": "store097",
+            "target": "store098",
+            "distance_km": 4.1,
+            "travel_time_min": 13
+        },
+        {
+            "id": "route089",
+            "source": "store101",
+            "target": "store102",
+            "distance_km": 2.6,
+            "travel_time_min": 8
+        },
+        {
+            "id": "route090",
+            "source": "store103",
+            "target": "store104",
+            "distance_km": 5.3,
+            "travel_time_min": 15
+        },
+        {
+            "id": "route091",
+            "source": "store105",
+            "target": "store106",
+            "distance_km": 3.4,
+            "travel_time_min": 11
+        },
+        {
+            "id": "route092",
+            "source": "store107",
+            "target": "store108",
+            "distance_km": 2.9,
+            "travel_time_min": 9
+        },
+        {
+            "id": "route093",
+            "source": "store109",
+            "target": "store119",
+            "distance_km": 7.4,
+            "travel_time_min": 21
+        },
+        {
+            "id": "route094",
+            "source": "store111",
+            "target": "store112",
+            "distance_km": 2.3,
+            "travel_time_min": 7
+        },
+        {
+            "id": "route095",
+            "source": "store113",
+            "target": "store114",
+            "distance_km": 4.5,
+            "travel_time_min": 13
+        },
+        {
+            "id": "route096",
+            "source": "store115",
+            "target": "store116",
+            "distance_km": 3.1,
+            "travel_time_min": 10
+        },
+        {
+            "id": "route097",
+            "source": "store117",
+            "target": "store118",
+            "distance_km": 2.8,
+            "travel_time_min": 9
+        },
+        {
+            "id": "route098",
+            "source": "store121",
+            "target": "store122",
+            "distance_km": 1.7,
+            "travel_time_min": 6
+        },
+        {
+            "id": "route099",
+            "source": "store123",
+            "target": "store124",
+            "distance_km": 3.6,
+            "travel_time_min": 11
+        },
+        {
+            "id": "route100",
+            "source": "store125",
+            "target": "store126",
+            "distance_km": 2.2,
+            "travel_time_min": 7
+        }
+    ]
 }
