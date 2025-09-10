@@ -1,57 +1,24 @@
+from dataclasses import dataclass
+from typing import Optional, Dict
+
+
+@dataclass
 class Node:
+    id: str  # Ensure ID is always a string
+    type: str
+    name: str
+    address: Optional[str]
 
-    def __init__(
-        self,
-        id: str,
-        type: str,
-        name: str,
-        address: str
-    ):
-        self.__id = id
-        self.__type = type
-        self.__name = name
-        self.__address = address
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "type": self.type,
+            "name": self.name,
+            "address": self.address
+        }
 
-    @property
-    def id(self):
-        return self.__id
-
-    @id.setter
-    def id(self, value: str):
-        if isinstance(value, str):
-            self.__id = id
-        else:
-            raise TypeError('id must be type of str')
-        
-    @property
-    def name(self):
-        return self.__name
-    
-    @name.setter
-    def name(self, value: str):
-        if isinstance(value, str):
-            self.__name = value
-        else:
-            raise TypeError('Value must be type of str')
-        
-    @property
-    def type(self):
-        return self.__type
-    
-    @name.setter
-    def name(self, value: str):
-        if isinstance(value, str):
-            self.__type = value
-        else:
-            raise TypeError('Value must be type of str')
-        
-    @property
-    def address(self):
-        return self.__address
-    
-    @address.setter
-    def address(self, value: str):
-        if isinstance(value, str):
-            self.__address = value
-        else:
-            raise TypeError('Value must be type of str')
+    @classmethod
+    def from_dict(cls, data: dict):
+        # Ensure ID is converted to string when deserializing
+        data["id"] = str(data["id"])
+        return cls(**data)
