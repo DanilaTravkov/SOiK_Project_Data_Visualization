@@ -27,39 +27,39 @@ class XmlGraphDataSource(DataSourcePlugin):
         # reading nodes
         node_map = {}
         for node_elem in root.find("ns:nodes", ns).findall("ns:node", ns):
-            node_id = int(node_elem.attrib["id"])
+            node_id_str = node_elem.attrib["id"] # Read as string
             node_type = node_elem.attrib["type"]
             node_name = node_elem.attrib["name"]
             node_address = node_elem.attrib["address"] 
 
             node = Node(
-                id=node_id,
+                id=node_id_str, # Use string ID
                 type=node_type,
                 name=node_name,
                 address=node_address
             )
-            node_map[node_id] = node
+            node_map[node_id_str] = node # Store with string key
             nodes.append(node)
 
         # reading edges
-        edge_id = 0
+        edge_id_counter = 0 # Use a counter for programmatic IDs
         for edge_elem in root.find("ns:edges", ns).findall("ns:edge", ns):
-            source_id = int(edge_elem.attrib["source"])
-            target_id = int(edge_elem.attrib["target"])
+            source_id_str = edge_elem.attrib["source"] # Read as string
+            target_id_str = edge_elem.attrib["target"] # Read as string
             distance_km = int(edge_elem.attrib.get("distance_km", 0))
             travel_time_min = int(edge_elem.attrib.get("travel_time_min", 0))
 
-            source = node_map[source_id]
-            target = node_map[target_id]
+            source = node_map[source_id_str] # Lookup with string key
+            target = node_map[target_id_str] # Lookup with string key
 
             edge = Edge(
-                id=edge_id,
+                id=str(edge_id_counter), # Programmatic ID as string
                 source=source,
                 target=target,
                 distance_km=distance_km,
                 travel_time_min=travel_time_min
             )
             edges.append(edge)
-            edge_id += 1
+            edge_id_counter += 1
 
         return nodes, edges

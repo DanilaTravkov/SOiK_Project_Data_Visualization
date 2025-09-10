@@ -1,64 +1,43 @@
+from dataclasses import dataclass
+from typing import Dict, Optional
 from .node import Node
 
+
+@dataclass
 class Edge:
-    def __init__(self, id: str, source: Node, target: Node, distance_km: int, travel_time_min: int):
-        self.__id = id
-        self.__source = source
-        self.__target = target
-        self.__distance_km = distance_km
-        self.__travel_time_min = travel_time_min
+    id: str  # Ensure ID is always a string
+    source: Node
+    target: Node
+    distance_km: Optional[int]
+    travel_time_min: Optional[int]
 
-    @property
-    def id(self):
-        return self.__id
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "source": self.source.id,
+            "target": self.target.id,
+            "distance_km": self.distance_km,
+            "travel_time_min": self.travel_time_min
+        }
 
-    @id.setter
-    def id(self, value):
-        if isinstance(value, str):
-            self.__id = value
-        else:
-            raise TypeError("id should be of type str")
-        
-    @property
-    def source(self):
-        return self.__source
+    @classmethod
+    def from_dict(cls, data: dict, nodes: Dict[str, Node]):
+        # Ensure ID is converted to string when deserializing
+        edge_id = str(data["id"])
+        # Ensure source/target IDs are strings for lookup
+        source_node_id = str(data["source"])
+        target_node_id = str(data["target"])
 
-    @source.setter
-    def source(self, value):
-        if isinstance(value, Node):
-            self.__source = value
-        else:
-            raise TypeError("source should be of type Node")
+        source_node = nodes.get(source_node_id)
+        target_node = nodes.get(target_node_id)
 
-    @property
-    def target(self):
-        return self.__target
+        if not source_node or not target_node:
+            raise ValueError("Source or target node not found during edge deserialization.")
 
-    @target.setter
-    def target(self, value):
-        if isinstance(value, Node):
-            self.__target = value
-        else:
-            raise TypeError("target should be of type Node")
-
-    @property
-    def distance_km(self):
-        return self.__distance_km
-
-    @distance_km.setter
-    def distance_km(self, value):
-        if isinstance(value, int):
-            self.__distance_km = value
-        else:
-            raise TypeError("distance_km should be of type int")
-
-    @property
-    def travel_time_min(self):
-        return self.__travel_time_min
-
-    @travel_time_min.setter
-    def travel_time_min(self, value):
-        if isinstance(value, int):
-            self.__travel_time_min = value
-        else:
-            raise TypeError("travel_time_min should be of type int")
+        return cls(
+            id=edge_id,
+            source=source_node,
+            target=target_node,
+            distance_km=data.get("distance_km"),
+            travel_time_min=data.get("travel_time_min")
+        )
