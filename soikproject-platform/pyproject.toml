@@ -5,6 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "soikproject-platform"
 version = "1.0.0"
+dependencies = [
+    "click",
+]
 
 [project.entry-points."soikproject.datasource"]
 "datasource_xml" = "soikproject.datasource_xml.xml_graph_datasource:XmlGraphDataSource"
+
+[project.entry-points."console_scripts"]
+"graphcli" = "soikproject.platform.cli:cli"

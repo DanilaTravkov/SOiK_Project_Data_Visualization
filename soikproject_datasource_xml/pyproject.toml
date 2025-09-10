@@ -5,3 +5,6 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "soikproject_datasource_xml"
 version = "1.0.0"
+
+[project.entry-points."soikproject.datasource"]
+"datasource_xml_graph" = "soikproject.datasource_xml.xml_graph_datasource:XmlGraphDataSource"
